@@ -14,7 +14,7 @@ for tool in cargo rustup pnpm protoc cargo-tauri python3.15; do
 done
 if ((${#missing[@]})); then
   echo "Missing tools: ${missing[*]}" >&2
-  echo "Run scripts/setup.sh; cargo-tauri needs: cargo +1.79.0 install tauri-cli@1.6.0 --locked" >&2
+  echo "Run scripts/setup.sh; cargo-tauri needs: cargo install tauri-cli@1.6.6 --locked" >&2
   exit 1
 fi
 
