@@ -431,9 +431,9 @@ impl InputMethod {
         debug!("Terminating input method...");
 
         let bundle_id = self.bundle_id()?;
-        applications::running_applications_matching(&bundle_id)
-            .iter()
-            .for_each(|app| app.terminate());
+        for app in applications::running_applications_matching(&bundle_id).iter() {
+            app.terminate();
+        }
 
         Ok(())
     }

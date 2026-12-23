@@ -20,9 +20,9 @@ Tab is not affiliated with or endorsed by Amazon Web Services.
 ## Requirements
 
 - macOS with Xcode command line tools and [Homebrew](https://brew.sh)
-- [rustup](https://rustup.rs). The toolchain is pinned in `rust-toolchain.toml` (Rust 1.88);
+- [rustup](https://rustup.rs). The toolchain is pinned in `rust-toolchain.toml` (Rust 1.89);
   formatting uses `nightly-2025-11-01`
-- Node 22, Python 3.11, pnpm and protobuf. `scripts/setup.sh` installs them with Homebrew
+- Node 26, Python 3.15, pnpm and protobuf. `scripts/setup.sh` installs them with Homebrew
   and [mise](https://mise.jdx.dev)
 - The Tauri 1 CLI, which needs an older Rust to build:
 

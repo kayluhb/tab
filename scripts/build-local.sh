@@ -9,7 +9,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 missing=()
-for tool in cargo rustup pnpm protoc cargo-tauri python3.11; do
+for tool in cargo rustup pnpm protoc cargo-tauri python3.15; do
   command -v "$tool" >/dev/null 2>&1 || missing+=("$tool")
 done
 if ((${#missing[@]})); then
@@ -18,7 +18,8 @@ if ((${#missing[@]})); then
   exit 1
 fi
 
-[ -d .venv ] || python3.11 -m venv .venv
+# --clear replaces a venv that an older Python made
+[ -x .venv/bin/python3.15 ] || python3.15 -m venv --clear .venv
 .venv/bin/pip install -q -r build-scripts/requirements.txt
 
 # Build only for this Mac's architecture, which halves the release build.

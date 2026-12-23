@@ -19,6 +19,10 @@ ignore = [
   "RUSTSEC-2025-0057",
   # proc-macro-error2, via nu-protocol (shell-color)
   "RUSTSEC-2026-0173",
+  # chrono, via nu-protocol (shell-color)
+  "RUSTSEC-2026-0543",
+  # pin-utils, via portable-pty -> nix 0.25
+  "RUSTSEC-2026-0441",
   # unsafe-libyaml, via serde_yaml
   "RUSTSEC-2024-0449",
   # zvariant, zbus_names, zvariant_derive, merged into zbus 6, via rfd -> ashpd -> zbus 5
@@ -26,6 +30,9 @@ ignore = [
   "RUSTSEC-2026-0370",
   "RUSTSEC-2026-0371",
   "RUSTSEC-2026-0372",
+  # tao, null X11 display (Linux and BSD only, Tab ships for macOS). Fixed in tao 0.37.2.
+  # Remove with the desktop stack upgrade (#77).
+  "RUSTSEC-2026-0717",
 ]
 
 [licenses]
