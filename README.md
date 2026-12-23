@@ -35,8 +35,16 @@ Uninstall or disable Kiro CLI, Amazon Q or Fig first. Their shell hooks conflict
 ## Build and install
 
 ```sh
-scripts/setup.sh                # once: installs the tools that are missing
-scripts/create-signing-cert.sh  # once: local code signing certificate
+scripts/install.sh
+```
+
+`install.sh` runs these steps in order. The first three skip what is already there, so you
+can run it again:
+
+```sh
+scripts/setup.sh                # installs the tools that are missing
+cargo install tauri-cli@1.6.6 --locked  # only if cargo-tauri is missing
+scripts/create-signing-cert.sh  # local code signing certificate
 scripts/build-local.sh          # builds and signs build/Tab.app
 scripts/install-local.sh        # installs to /Applications and launches it
 ```
@@ -53,16 +61,17 @@ Protections**, which gives an app access to all of your data.
 before. Use `--dry-run` to see the list first. It does not remove the Xcode command line tools,
 the Tauri CLI, the signing certificate or Tab itself.
 
-`build-local.sh` passes its arguments to the build script, for example
-`scripts/build-local.sh --skip-tests --skip-lints` for a faster rebuild.
+`install.sh` and `build-local.sh` pass their arguments to the build script, for example
+`scripts/install.sh --skip-tests --skip-lints` for a faster rebuild.
 
 ### Updating
 
 ```sh
 git pull
-scripts/build-local.sh
-scripts/install-local.sh
+scripts/install.sh
 ```
+
+To skip the tool check, run `scripts/build-local.sh` and then `scripts/install-local.sh`.
 
 Use `install-local.sh` rather than copying the app over the installed one: macOS kills a
 signed binary that is modified in place, and the script also refreshes the `tabterm` copies
