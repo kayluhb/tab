@@ -136,6 +136,9 @@ static UNMANAGED: Unmanaged = Unmanaged {
 
 static ACCESSIBILITY_ENABLED: LazyLock<AtomicBool> = LazyLock::new(|| AtomicBool::new(accessibility_is_enabled()));
 
+/// How often to compare the Accessibility permission with the last known value
+const ACCESSIBILITY_POLL_INTERVAL: std::time::Duration = std::time::Duration::from_secs(1);
+
 static MACOS_VERSION: LazyLock<semver::Version> = LazyLock::new(|| {
     let version = macos_utils::os::OperatingSystemVersion::get();
     semver::Version::new(version.major() as u64, version.minor() as u64, version.patch() as u64)
@@ -338,6 +341,25 @@ impl PlatformStateImpl {
                             PlatformBoundEvent::AccessibilityUpdateRequested,
                         ))
                         .ok();
+                });
+
+                // The notification above is not enough: the permission can change with no
+                // notification, or change after the check that the notification starts. The
+                // onboarding window then never closes, and autocomplete stays off until a restart.
+                let poll_proxy = self.proxy.clone();
+                tokio::runtime::Handle::current().spawn(async move {
+                    let mut interval = tokio::time::interval(ACCESSIBILITY_POLL_INTERVAL);
+                    loop {
+                        interval.tick().await;
+                        if accessibility_is_enabled() == ACCESSIBILITY_ENABLED.load(Ordering::SeqCst) {
+                            continue;
+                        }
+                        poll_proxy
+                            .send_event(Event::PlatformBoundEvent(
+                                PlatformBoundEvent::AccessibilityUpdateRequested,
+                            ))
+                            .ok();
+                    }
                 });
 
                 let observer_proxy = self.proxy.clone();
