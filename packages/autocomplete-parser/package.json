@@ -31,7 +31,7 @@
     "@tab/api-bindings-wrappers": "workspace:^",
     "@tab/shell-parser": "workspace:^",
     "loglevel": "^1.9.2",
-    "semver": "^7.8.5",
+    "semver": "^7.8.6",
     "zod": "^3.25.76"
   },
   "devDependencies": {

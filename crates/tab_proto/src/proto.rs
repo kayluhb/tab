@@ -36,6 +36,8 @@ pub(crate) mod mux {
 }
 
 /// Stress Testing Protocol Buffers
+// Generated from proto/stress.proto, which no crate uses
+#[allow(dead_code)]
 pub(crate) mod stress {
     include!(concat!(env!("OUT_DIR"), "/stress.rs"));
 }

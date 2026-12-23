@@ -26,6 +26,9 @@ ignore = [
   "RUSTSEC-2026-0370",
   "RUSTSEC-2026-0371",
   "RUSTSEC-2026-0372",
+  # tao, null X11 display (Linux and BSD only, Tab ships for macOS). Fixed in tao 0.37.2.
+  # Remove with the desktop stack upgrade (#77).
+  "RUSTSEC-2026-0717",
 ]
 
 [licenses]

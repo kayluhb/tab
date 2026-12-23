@@ -96,7 +96,7 @@ parking_lot = "0.12.3"
 percent-encoding = "2.2.0"
 portable-pty = "0.8.1"
 r2d2 = "0.8.10"
-r2d2_sqlite = "0.25.0"
+r2d2_sqlite = "0.38.0"
 rand = "0.9.0"
 rayon = "1.8.0"
 regex = "1.7.0"
@@ -114,7 +114,7 @@ reqwest = { version = "0.12.14", default-features = false, features = [
     "cookies",
 ] }
 ring = "0.17.14"
-rusqlite = { version = "0.32.1", features = ["bundled", "serde_json"] }
+rusqlite = { version = "0.43.0", features = ["bundled", "fallible_uint", "serde_json"] }
 shellexpand = "3.0.0"
 shell-color = "1.0.0"
 semver = { version = "1.0.26", features = ["serde"] }
@@ -135,9 +135,7 @@ time = { version = "0.3.39", features = [
     "macros",
     "serde",
 ] }
-# Held below 1.54: it deprecates `AsyncFd::new` (used in crates/tabterm/src/pty/unix.rs),
-# and clippy -D warnings fails. Remove the cap when that call moves to `AsyncFd::register`.
-tokio = { version = ">=1.47.1, <1.54", features = ["full"] }
+tokio = { version = "1.55.0", features = ["full"] }
 tokio-tungstenite = "0.26.2"
 tokio-util = { version = "0.7.16", features = ["codec", "compat"] }
 toml = "0.8.12"
@@ -170,6 +168,8 @@ rust_2018_idioms = "warn"
 await_holding_lock = "warn"
 char_lit_as_u8 = "warn"
 checked_conversions = "warn"
+# From Rust 1.88 this asks for let chains, which the code does not use yet
+collapsible_if = "allow"
 dbg_macro = "warn"
 debug_assert_with_mut_call = "warn"
 # doc_markdown = "warn"

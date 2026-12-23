@@ -29,7 +29,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@e2a55d2ffb04f378e9626c28d38b36d230d1e12f # master (2026-10-14)
         id: toolchain
         with:
-          toolchain: 1.84.0
+          toolchain: 1.89.0
           components: clippy
       - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:

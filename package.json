@@ -10,7 +10,7 @@
   "packageManager": "pnpm@10.0.0+sha256.43abf6e720fb7bc53c591b0862605c7d323d0a9d2dd33bcac07b062e13cf4948",
   "type": "module",
   "engines": {
-    "node": "^22.0.0"
+    "node": "^26.0.0"
   },
   "scripts": {
     "build": "turbo build",
@@ -38,8 +38,8 @@
     "@vitest/ui": "^3.2.7",
     "husky": "^9.1.7",
     "lint-staged": "^15.5.2",
-    "prettier": "^3.9.10",
-    "turbo": "^2.11.10",
+    "prettier": "^3.10.3",
+    "turbo": "^2.11.17",
     "vitest": "^3.2.7"
   },
   "pnpm": {
