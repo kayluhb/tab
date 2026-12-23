@@ -246,7 +246,7 @@ importers:
         specifier: ~5.8.3
         version: 5.8.3
       vite:
-        specifier: ^6.4.6
+        specifier: ^6.4.4
         version: 6.4.6(@types/node@26.6.12)(jiti@1.21.7)(terser@5.39.0)(tsx@4.23.16)(yaml@2.9.1)
       vitest:
         specifier: ^3.2.7
@@ -416,7 +416,7 @@ importers:
         specifier: ~5.8.3
         version: 5.8.3
       vite:
-        specifier: ^6.4.6
+        specifier: ^6.4.4
         version: 6.4.6(@types/node@26.6.12)(jiti@1.21.7)(terser@5.39.0)(tsx@4.23.16)(yaml@2.9.1)
 
   packages/eslint-config:
