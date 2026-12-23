@@ -11,6 +11,16 @@ On first launch, onboarding does two things:
 2. It asks for **Accessibility** permission in System Settings → Privacy & Security →
    Accessibility.
 
+On macOS 27.3 or later, the permission dialog is different:
+
+1. Click **Choose Apps**. Do not click **Override System Protections**. Tab does not need it, and
+   it gives an app access to all of your data.
+2. Add each terminal that you use with Tab, for example iTerm. For the VS Code terminal, add
+   VS Code.
+3. Quit Tab and open it again.
+
+If you start to use a different terminal later, add it to the same list.
+
 Then open a new terminal window. Terminal windows that were open before you installed Tab do not
 get autocomplete.
 
@@ -38,7 +48,8 @@ Tab works in Terminal.app, iTerm 2, Hyper and the VS Code terminal. Each one has
 A card's **Enabled** label means only that you have not turned Tab off for that terminal. It does
 not check that the terminal is set up. For the popup to appear, all of these must also be true:
 
-- Tab has Accessibility permission.
+- Tab has Accessibility permission. On macOS 27.3 or later, the terminal is also in the list of
+  apps that Tab can control.
 - Autocomplete is not turned off with `autocomplete.disable`.
 - For terminals that need the input method, the input method is installed and enabled. See
   below.
@@ -107,6 +118,8 @@ files.
   was open before you installed Tab, it reports that `tabterm` is not running.
 - No popup: check that Tab is turned on under Accessibility. If Tab is listed but autocomplete
   still does not work, remove it with **–** and add `/Applications/Tab.app` again.
+- No popup on macOS 27.3 or later: check that your terminal is in the list of apps that Tab can
+  control. Then quit Tab and open it again.
 - Logs are in `$TMPDIR/tablog`, for example `tab_desktop.log`.
 - To report a bug, open an issue at
   [github.com/kayluhb/tab/issues](https://github.com/kayluhb/tab/issues).
