@@ -1,5 +1,13 @@
 [files]
-extend-exclude = ["*.png", "*.icns", "*.ico"]
+extend-exclude = [
+  "*.png",
+  "*.icns",
+  "*.ico",
+  # Generated from cf's help, which repeats Cloudflare API text: typos there are upstream's (and HELO, CNA
+  # and BA are not typos)
+  "specs/cf.ts",
+  "specs/cf/",
+]
 
 [default.extend-words]
 mmaped = "mmaped"

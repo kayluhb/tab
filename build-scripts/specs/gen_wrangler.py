@@ -22,6 +22,7 @@ import re
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
+from typing import NamedTuple
 
 ENV = {**os.environ, "WRANGLER_SEND_METRICS": "false", "NO_COLOR": "1", "FORCE_COLOR": "0"}
 
@@ -73,6 +74,17 @@ NOT_PATHS = {
     ("basin pipelines sinks create", "--path"),  # a prefix inside an R2 bucket
 }
 
+
+class Paths(NamedTuple):
+    """Which option and positional names take local paths, for one CLI."""
+
+    files: set
+    folders: set
+    excluded: set  # (command path, option) pairs
+
+
+WRANGLER_PATHS = Paths(FILE_ARGS, FOLDER_ARGS, NOT_PATHS)
+
 # Trailing yargs annotations such as [string], [required], [default: []], [choices: "a", "b"]
 ANNOTATION_RE = re.compile(
     r"\s*\[(string|boolean|number|array|count|required|deprecated(?:: [^\]]*)?"
@@ -80,7 +92,8 @@ ANNOTATION_RE = re.compile(
 )
 OPTION_RE = re.compile(r"^((?:-{1,2}[\w.-]+(?:, )?)+)(?:\s{2,}(.*))?$")
 POSITIONAL_RE = re.compile(r"^  ([\w.-]+)(?:, [\w.-]+)*\s{2,}(.*)$")
-USAGE_ARG_RE = re.compile(r"([<\[])([\w.-]+?)(\.\.)?[>\]]")
+# A variadic positional ends in two dots (wrangler) or three (cf)
+USAGE_ARG_RE = re.compile(r"([<\[])([\w.-]+?)(\.{2,})?[>\]]")
 
 
 # ---------- crawl ----------
@@ -227,15 +240,15 @@ def obj(parts):
     return "{ " + ", ".join(parts) + " }"
 
 
-def emit_arg(name, arg, template_key):
+def emit_arg(name, arg, template_key, paths):
     parts = [f"name: {js(name)}"]
     if arg.get("description"):
         parts.append(f"description: {js(clean(arg['description']))}")
     if arg.get("choices"):
         parts.append(f"suggestions: {js([str(c) for c in arg['choices']])}")
-    if template_key in FILE_ARGS:
+    if template_key in paths.files:
         parts.append('template: "filepaths"')
-    elif template_key in FOLDER_ARGS:
+    elif template_key in paths.folders:
         parts.append('template: "folders"')
     if arg.get("optional"):
         parts.append("isOptional: true")
@@ -247,7 +260,7 @@ def emit_arg(name, arg, template_key):
     return obj(parts)
 
 
-def emit_option(option, path, persistent=False):
+def emit_option(option, path, paths, persistent=False):
     names = option["names"]
     long = next((n for n in names if n.startswith("--")), names[0])
     parts = [f"name: {js(names if len(names) > 1 else names[0])}"]
@@ -256,8 +269,8 @@ def emit_option(option, path, persistent=False):
     # Booleans and untyped options are flags
     if any(k in option for k in ("string", "number", "array", "choices")):
         arg = {k: option.get(k) for k in ("choices", "default")}
-        template_key = None if (" ".join(path), long) in NOT_PATHS else long
-        parts.append(f"args: {emit_arg(long.lstrip('-'), arg, template_key)}")
+        template_key = None if (" ".join(path), long) in paths.excluded else long
+        parts.append(f"args: {emit_arg(long.lstrip('-'), arg, template_key, paths)}")
     if option.get("array"):
         parts.append("isRepeatable: true")
     if option.get("required"):
@@ -281,7 +294,7 @@ def subtree_flags(command):
     return keys
 
 
-def emit_command(command, path=(), inherited=frozenset()):
+def emit_command(command, paths, path=(), inherited=frozenset()):
     names = [command["name"], *command.get("aliases", [])]
     parts = [f"name: {js(names if len(names) > 1 else names[0])}"]
     icon, desc = split_icon(command["description"])
@@ -291,22 +304,25 @@ def emit_command(command, path=(), inherited=frozenset()):
         parts.append(f"icon: {js(icon)}")
     if command.get("deprecated"):
         parts.append("deprecated: true")
+    # A stub whose subcommands live in another spec file; see gen_cf.py
+    if command.get("loadSpec"):
+        parts.append(f"loadSpec: {js(command['loadSpec'])}")
     if command["args"]:
-        args = [emit_arg(a["name"], a, a["name"]) for a in command["args"]]
+        args = [emit_arg(a["name"], a, a["name"], paths) for a in command["args"]]
         parts.append(f"args: {args[0] if len(args) == 1 else '[' + ', '.join(args) + ']'}")
     # A global flag is persistent on the highest command whose whole subtree lists it, and an ordinary option
     # on a command that lists it when some command below doesn't
     own = {n for o in command["options"] for n in o["names"]}
-    options = [emit_option(o, path) for o in command["options"]]
+    options = [emit_option(o, path, paths) for o in command["options"]]
     persistent = subtree_flags(command) - inherited if command["subcommands"] else set()
     for o in command["globalFlags"]:
         if flag_key(o) not in inherited and not own & set(o["names"]):
-            options.append(emit_option(o, path, persistent=flag_key(o) in persistent))
+            options.append(emit_option(o, path, paths, persistent=flag_key(o) in persistent))
     if options:
         parts.append(f"options: [{', '.join(options)}]")
     if command["subcommands"]:
         inherited |= persistent
-        subcommands = [emit_command(c, (*path, c["name"]), inherited) for c in command["subcommands"]]
+        subcommands = [emit_command(c, paths, (*path, c["name"]), inherited) for c in command["subcommands"]]
         parts.append(f"subcommands: [{', '.join(subcommands)}]")
     return obj(parts)
 
@@ -324,7 +340,9 @@ def main():
         print(
             f"// Generated by build-scripts/specs/gen_wrangler.py from wrangler {tree['version']}; don't edit by hand"
         )
-        print(f"const completionSpec: Fig.Spec = {emit_command(tree)};\n\nexport default completionSpec;")
+        print(
+            f"const completionSpec: Fig.Spec = {emit_command(tree, WRANGLER_PATHS)};\n\nexport default completionSpec;"
+        )
     else:
         sys.exit(__doc__)
 
