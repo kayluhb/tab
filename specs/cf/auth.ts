@@ -8,9 +8,26 @@ const completionSpec: Fig.Spec = {
       description: "Parse arguments and show the command without executing it",
     },
     {
+      name: ["-q", "--quiet"],
+      description: "Suppress non-essential output",
+      isPersistent: true,
+    },
+    {
+      name: ["-z", "--zone"],
+      description: "Zone ID or domain name (overrides CLOUDFLARE_ZONE_ID)",
+      args: { name: "zone" },
+      isPersistent: true,
+    },
+    {
       name: "--profile",
       description: "Use a specific auth profile",
       args: { name: "profile" },
+    },
+    {
+      name: ["-m", "--mode"],
+      description: "Mode used to evaluate project configuration",
+      args: { name: "mode" },
+      isPersistent: true,
     },
     {
       name: "--local",
@@ -22,6 +39,12 @@ const completionSpec: Fig.Spec = {
       description:
         "Directory holding local persisted state (default: .cloudflare/state next to cloudflare.config.ts)",
       args: { name: "persist-to", template: "folders" },
+      isPersistent: true,
+    },
+    { name: ["-h", "--help"], description: "Show help", isPersistent: true },
+    {
+      name: ["-v", "--version"],
+      description: "Show version number",
       isPersistent: true,
     },
   ],

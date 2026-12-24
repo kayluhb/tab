@@ -4,9 +4,26 @@ const completionSpec: Fig.Spec = {
   description: "O11y",
   options: [
     {
+      name: ["-q", "--quiet"],
+      description: "Suppress non-essential output",
+      isPersistent: true,
+    },
+    {
+      name: ["-z", "--zone"],
+      description: "Zone ID or domain name (overrides CLOUDFLARE_ZONE_ID)",
+      args: { name: "zone" },
+      isPersistent: true,
+    },
+    {
       name: "--profile",
       description: "Use a specific auth profile",
       args: { name: "profile" },
+      isPersistent: true,
+    },
+    {
+      name: ["-m", "--mode"],
+      description: "Mode used to evaluate project configuration",
+      args: { name: "mode" },
       isPersistent: true,
     },
     {
@@ -19,6 +36,12 @@ const completionSpec: Fig.Spec = {
       description:
         "Directory holding local persisted state (default: .cloudflare/state next to cloudflare.config.ts)",
       args: { name: "persist-to", template: "folders" },
+      isPersistent: true,
+    },
+    { name: ["-h", "--help"], description: "Show help", isPersistent: true },
+    {
+      name: ["-v", "--version"],
+      description: "Show version number",
       isPersistent: true,
     },
   ],
@@ -87,7 +110,11 @@ const completionSpec: Fig.Spec = {
             {
               name: "events",
               description: "List Agent Trace events",
-              args: { name: "traceId" },
+              args: {
+                name: "trace-id",
+                description:
+                  "Trace ID: 32 hexadecimal characters, matched case-insensitively",
+              },
               options: [
                 {
                   name: "--from",
@@ -123,7 +150,11 @@ const completionSpec: Fig.Spec = {
             {
               name: "get",
               description: "Get an Agent Trace",
-              args: { name: "traceId" },
+              args: {
+                name: "trace-id",
+                description:
+                  "Trace ID: 32 hexadecimal characters, matched case-insensitively",
+              },
               options: [
                 {
                   name: "--from",
@@ -544,7 +575,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "add",
           description: "Add issue group members",
-          args: { name: "groupId" },
+          args: { name: "group-id", description: "GroupId" },
           options: [
             {
               name: "--issue-ids",
@@ -614,7 +645,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "delete",
               description: "Delete an issue automation",
-              args: { name: "automationId" },
+              args: { name: "automation-id", description: "AutomationId" },
               options: [
                 {
                   name: "--dry-run",
@@ -630,7 +661,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "get",
               description: "Get an issue automation",
-              args: { name: "automationId" },
+              args: { name: "automation-id", description: "AutomationId" },
               options: [
                 {
                   name: "--dry-run",
@@ -658,7 +689,7 @@ const completionSpec: Fig.Spec = {
             {
               name: "update",
               description: "Update an issue automation",
-              args: { name: "automationId" },
+              args: { name: "automation-id", description: "AutomationId" },
               options: [
                 {
                   name: "--after-inactivity-seconds",
@@ -704,7 +735,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "get",
           description: "Get an issue",
-          args: { name: "issueId" },
+          args: { name: "issue-id", description: "IssueId" },
           options: [
             {
               name: "--dry-run",
@@ -804,7 +835,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "notify",
           description: "Notify about an issue",
-          args: { name: "issueId" },
+          args: { name: "issue-id", description: "IssueId" },
           options: [
             {
               name: "--policy-id",
@@ -826,7 +857,10 @@ const completionSpec: Fig.Spec = {
         {
           name: "occurrences",
           description: "List issue occurrences",
-          args: { name: "issueId" },
+          args: {
+            name: "issue-id",
+            description: "Issue ID returned by the issues API",
+          },
           options: [
             {
               name: "--cursor",
@@ -849,7 +883,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "remove",
           description: "Remove an issue group member",
-          args: { name: "issueId" },
+          args: { name: "issue-id", description: "IssueId" },
           options: [
             {
               name: "--group-id",
@@ -887,7 +921,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "ungroup",
           description: "Dissolve an issue group",
-          args: { name: "groupId" },
+          args: { name: "group-id", description: "GroupId" },
           options: [
             {
               name: "--dry-run",
@@ -903,7 +937,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "update",
           description: "Modify an issue",
-          args: { name: "issueId" },
+          args: { name: "issue-id", description: "IssueId" },
           options: [
             {
               name: "--status",
@@ -1087,7 +1121,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "delete",
           description: "Delete query",
-          args: { name: "queryId" },
+          args: { name: "query-id", description: "QueryId" },
           options: [
             {
               name: "--dry-run",
@@ -1103,7 +1137,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "edit",
           description: "Update query",
-          args: { name: "queryId" },
+          args: { name: "query-id", description: "QueryId" },
           options: [
             {
               name: "--description",
@@ -1199,7 +1233,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "get",
           description: "Get query",
-          args: { name: "queryId" },
+          args: { name: "query-id", description: "QueryId" },
           options: [
             {
               name: "--dry-run",

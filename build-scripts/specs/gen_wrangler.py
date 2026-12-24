@@ -92,7 +92,8 @@ ANNOTATION_RE = re.compile(
 )
 OPTION_RE = re.compile(r"^((?:-{1,2}[\w.-]+(?:, )?)+)(?:\s{2,}(.*))?$")
 POSITIONAL_RE = re.compile(r"^  ([\w.-]+)(?:, [\w.-]+)*\s{2,}(.*)$")
-USAGE_ARG_RE = re.compile(r"([<\[])([\w.-]+?)(\.\.)?[>\]]")
+# A variadic positional ends in two dots (wrangler) or three (cf)
+USAGE_ARG_RE = re.compile(r"([<\[])([\w.-]+?)(\.{2,})?[>\]]")
 
 
 # ---------- crawl ----------

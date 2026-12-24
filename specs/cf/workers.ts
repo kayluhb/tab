@@ -5,9 +5,26 @@ const completionSpec: Fig.Spec = {
     "Deploy and manage serverless JavaScript/WASM applications on Cloudflare's global network",
   options: [
     {
+      name: ["-q", "--quiet"],
+      description: "Suppress non-essential output",
+      isPersistent: true,
+    },
+    {
+      name: ["-z", "--zone"],
+      description: "Zone ID or domain name (overrides CLOUDFLARE_ZONE_ID)",
+      args: { name: "zone" },
+      isPersistent: true,
+    },
+    {
       name: "--profile",
       description: "Use a specific auth profile",
       args: { name: "profile" },
+      isPersistent: true,
+    },
+    {
+      name: ["-m", "--mode"],
+      description: "Mode used to evaluate project configuration",
+      args: { name: "mode" },
       isPersistent: true,
     },
     { name: "--local", description: "Use local resource simulations" },
@@ -16,6 +33,12 @@ const completionSpec: Fig.Spec = {
       description:
         "Directory holding local persisted state (default: .cloudflare/state next to cloudflare.config.ts)",
       args: { name: "persist-to", template: "folders" },
+    },
+    { name: ["-h", "--help"], description: "Show help", isPersistent: true },
+    {
+      name: ["-v", "--version"],
+      description: "Show version number",
+      isPersistent: true,
     },
   ],
   subcommands: [

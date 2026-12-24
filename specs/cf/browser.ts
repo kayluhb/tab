@@ -4,9 +4,26 @@ const completionSpec: Fig.Spec = {
   description: "Browser",
   options: [
     {
+      name: ["-q", "--quiet"],
+      description: "Suppress non-essential output",
+      isPersistent: true,
+    },
+    {
+      name: ["-z", "--zone"],
+      description: "Zone ID or domain name (overrides CLOUDFLARE_ZONE_ID)",
+      args: { name: "zone" },
+      isPersistent: true,
+    },
+    {
       name: "--profile",
       description: "Use a specific auth profile",
       args: { name: "profile" },
+      isPersistent: true,
+    },
+    {
+      name: ["-m", "--mode"],
+      description: "Mode used to evaluate project configuration",
+      args: { name: "mode" },
       isPersistent: true,
     },
     {
@@ -19,6 +36,12 @@ const completionSpec: Fig.Spec = {
       description:
         "Directory holding local persisted state (default: .cloudflare/state next to cloudflare.config.ts)",
       args: { name: "persist-to", template: "folders" },
+      isPersistent: true,
+    },
+    { name: ["-h", "--help"], description: "Show help", isPersistent: true },
+    {
+      name: ["-v", "--version"],
+      description: "Show version number",
       isPersistent: true,
     },
   ],
@@ -56,7 +79,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "delete",
           description: "Delete a watermark",
-          args: { name: "watermarkId" },
+          args: { name: "watermark-id", description: "Watermark UUID" },
           options: [
             {
               name: "--dry-run",
@@ -72,7 +95,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "get",
           description: "Get a specific watermark",
-          args: { name: "watermarkId" },
+          args: { name: "watermark-id", description: "Watermark UUID" },
           options: [
             {
               name: "--include-logo",
@@ -115,7 +138,7 @@ const completionSpec: Fig.Spec = {
         {
           name: "replace",
           description: "Update a watermark",
-          args: { name: "watermarkId" },
+          args: { name: "watermark-id", description: "Watermark UUID" },
           options: [
             {
               name: "--dry-run",
